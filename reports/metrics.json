@@ -1,0 +1,397 @@
+{
+  "rows": {
+    "train": 10269,
+    "valid": 1284,
+    "test": 1283
+  },
+  "missing_statements": {
+    "train": 0,
+    "valid": 0,
+    "test": 0
+  },
+  "repeated_across_splits": {
+    "train/valid": 6,
+    "train/test": 5,
+    "valid/test": 0
+  },
+  "seed": 42,
+  "majority_baseline": {
+    "label": "half-true",
+    "macro_f1": 0.057419354838709684,
+    "balanced_accuracy": 0.16666666666666666,
+    "accuracy": 0.20810600155884645
+  },
+  "validation_runs": [
+    {
+      "text": "words",
+      "model": "logistic",
+      "C": 0.1,
+      "macro_f1": 0.23187352181960233,
+      "balanced_accuracy": 0.25579614358281183,
+      "accuracy": 0.23130841121495327
+    },
+    {
+      "text": "words",
+      "model": "logistic",
+      "C": 0.3,
+      "macro_f1": 0.2391107262139841,
+      "balanced_accuracy": 0.2528356745094358,
+      "accuracy": 0.2383177570093458
+    },
+    {
+      "text": "words",
+      "model": "logistic",
+      "C": 1,
+      "macro_f1": 0.24829474031466459,
+      "balanced_accuracy": 0.2578385606852382,
+      "accuracy": 0.2468847352024922
+    },
+    {
+      "text": "words",
+      "model": "logistic",
+      "C": 3,
+      "macro_f1": 0.24948848720418035,
+      "balanced_accuracy": 0.2538913203993511,
+      "accuracy": 0.24766355140186916
+    },
+    {
+      "text": "words",
+      "model": "svm",
+      "C": 0.01,
+      "macro_f1": 0.2535617193475692,
+      "balanced_accuracy": 0.2564023830407436,
+      "accuracy": 0.2554517133956386
+    },
+    {
+      "text": "words",
+      "model": "svm",
+      "C": 0.03,
+      "macro_f1": 0.24461852792347885,
+      "balanced_accuracy": 0.252148024561811,
+      "accuracy": 0.24532710280373832
+    },
+    {
+      "text": "words",
+      "model": "svm",
+      "C": 0.1,
+      "macro_f1": 0.25083411415368034,
+      "balanced_accuracy": 0.2593764900440625,
+      "accuracy": 0.25
+    },
+    {
+      "text": "words",
+      "model": "svm",
+      "C": 0.3,
+      "macro_f1": 0.24633690501633096,
+      "balanced_accuracy": 0.2515013269799627,
+      "accuracy": 0.24610591900311526
+    },
+    {
+      "text": "characters",
+      "model": "logistic",
+      "C": 0.1,
+      "macro_f1": 0.23300404396472763,
+      "balanced_accuracy": 0.2612294096561554,
+      "accuracy": 0.23286604361370716
+    },
+    {
+      "text": "characters",
+      "model": "logistic",
+      "C": 0.3,
+      "macro_f1": 0.23638114617127592,
+      "balanced_accuracy": 0.2563090886688391,
+      "accuracy": 0.235202492211838
+    },
+    {
+      "text": "characters",
+      "model": "logistic",
+      "C": 1,
+      "macro_f1": 0.23555014690129591,
+      "balanced_accuracy": 0.24493350774524836,
+      "accuracy": 0.235202492211838
+    },
+    {
+      "text": "characters",
+      "model": "logistic",
+      "C": 3,
+      "macro_f1": 0.2308282326226451,
+      "balanced_accuracy": 0.23446434223503385,
+      "accuracy": 0.2336448598130841
+    },
+    {
+      "text": "characters",
+      "model": "svm",
+      "C": 0.01,
+      "macro_f1": 0.24582870598255402,
+      "balanced_accuracy": 0.2569121654002244,
+      "accuracy": 0.24532710280373832
+    },
+    {
+      "text": "characters",
+      "model": "svm",
+      "C": 0.03,
+      "macro_f1": 0.23692215622979226,
+      "balanced_accuracy": 0.24907932098007668,
+      "accuracy": 0.2367601246105919
+    },
+    {
+      "text": "characters",
+      "model": "svm",
+      "C": 0.1,
+      "macro_f1": 0.23898109539416465,
+      "balanced_accuracy": 0.247271439016386,
+      "accuracy": 0.2398753894080997
+    },
+    {
+      "text": "characters",
+      "model": "svm",
+      "C": 0.3,
+      "macro_f1": 0.22427966805206143,
+      "balanced_accuracy": 0.22832074068405842,
+      "accuracy": 0.22741433021806853
+    }
+  ],
+  "chosen": {
+    "text": "words",
+    "model": "svm",
+    "C": 0.01,
+    "macro_f1": 0.2535617193475692,
+    "balanced_accuracy": 0.2564023830407436,
+    "accuracy": 0.2554517133956386
+  },
+  "min_margin": 0.018992743254956423,
+  "official_test": {
+    "rows": 1283,
+    "macro_f1": 0.23883883159079514,
+    "balanced_accuracy": 0.24401269908734116,
+    "accuracy": 0.24240062353858144,
+    "recall": {
+      "pants-fire": 0.2717391304347826,
+      "false": 0.324,
+      "barely-true": 0.2102803738317757,
+      "half-true": 0.20599250936329588,
+      "mostly-true": 0.25301204819277107,
+      "true": 0.1990521327014218
+    },
+    "confusion": [
+      [
+        25,
+        19,
+        16,
+        15,
+        14,
+        3
+      ],
+      [
+        22,
+        81,
+        36,
+        40,
+        38,
+        33
+      ],
+      [
+        24,
+        49,
+        45,
+        36,
+        36,
+        24
+      ],
+      [
+        23,
+        56,
+        37,
+        55,
+        72,
+        24
+      ],
+      [
+        18,
+        30,
+        24,
+        57,
+        63,
+        57
+      ],
+      [
+        20,
+        42,
+        11,
+        36,
+        60,
+        42
+      ]
+    ],
+    "abstention": {
+      "coverage": 0.49181605611847234,
+      "accuracy_when_answering": 0.29160063391442154
+    }
+  },
+  "unseen_speakers": {
+    "chosen": {
+      "text": "characters",
+      "model": "svm",
+      "C": 0.3,
+      "macro_f1": 0.24699045381275375,
+      "balanced_accuracy": 0.24789126023462474,
+      "accuracy": 0.24631675874769798
+    },
+    "rows": 1659,
+    "macro_f1": 0.22862030892989127,
+    "balanced_accuracy": 0.23470000484451178,
+    "accuracy": 0.2320675105485232,
+    "recall": {
+      "pants-fire": 0.25833333333333336,
+      "false": 0.23170731707317074,
+      "barely-true": 0.20802919708029197,
+      "half-true": 0.22063037249283668,
+      "mostly-true": 0.25925925925925924,
+      "true": 0.23024054982817868
+    },
+    "confusion": [
+      [
+        31,
+        29,
+        21,
+        15,
+        8,
+        16
+      ],
+      [
+        44,
+        76,
+        62,
+        51,
+        45,
+        50
+      ],
+      [
+        44,
+        49,
+        57,
+        53,
+        42,
+        29
+      ],
+      [
+        33,
+        52,
+        59,
+        77,
+        70,
+        58
+      ],
+      [
+        24,
+        37,
+        37,
+        63,
+        77,
+        59
+      ],
+      [
+        26,
+        46,
+        42,
+        51,
+        59,
+        67
+      ]
+    ],
+    "abstention": {
+      "coverage": 0.5195901145268234,
+      "accuracy_when_answering": 0.2459396751740139
+    }
+  },
+  "top_terms": {
+    "barely-true": [
+      "obamacare",
+      "to",
+      "voted",
+      "says",
+      "voted to",
+      "hillary",
+      "clinton",
+      "security"
+    ],
+    "false": [
+      "on",
+      "government",
+      "whether",
+      "wisconsin",
+      "barack",
+      "on whether",
+      "budget",
+      "barack obama"
+    ],
+    "half-true": [
+      "cut",
+      "and",
+      "jobs",
+      "more",
+      "put",
+      "billion",
+      "more than",
+      "billion in"
+    ],
+    "mostly-true": [
+      "percent",
+      "of the",
+      "percent of",
+      "million",
+      "highest",
+      "than",
+      "000",
+      "average"
+    ],
+    "pants-fire": [
+      "obama",
+      "barack",
+      "obamas",
+      "muslim",
+      "border",
+      "to",
+      "socialists",
+      "rep"
+    ],
+    "true": [
+      "than",
+      "of",
+      "more",
+      "georgia",
+      "mccain",
+      "in the",
+      "since",
+      "t"
+    ]
+  },
+  "device": "CPU, Python 3.11.9",
+  "common_confusions": [
+    {
+      "actual": "half-true",
+      "predicted": "mostly-true",
+      "count": 72
+    },
+    {
+      "actual": "true",
+      "predicted": "mostly-true",
+      "count": 60
+    },
+    {
+      "actual": "mostly-true",
+      "predicted": "half-true",
+      "count": 57
+    },
+    {
+      "actual": "mostly-true",
+      "predicted": "true",
+      "count": 57
+    },
+    {
+      "actual": "half-true",
+      "predicted": "false",
+      "count": 56
+    }
+  ]
+}

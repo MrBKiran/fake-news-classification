@@ -1,5 +1,7 @@
 # Fake News Classification
 
+**Live page:** https://mrbkiran.github.io/fake-news-classification/
+
 ## What it does
 
 The LIAR dataset holds about 12,800 short political claims, each rated by PolitiFact on a six-step scale from "pants-fire" to "true". This project reads only the wording of a claim and guesses which of the six labels it was given. It shows the runner-up label, says "too close to call" when the two are close, and lists the words that pushed the guess.
@@ -20,6 +22,10 @@ flowchart TD
     audit --> report[("reports/metrics.json")]
     model --> app["Streamlit app"]
     report --> app
+    model --> export["export.py<br/>term weights"]
+    report --> export
+    export --> json[("docs/data.json")]
+    json --> page["Web page<br/>guesses in the browser"]
 ```
 
 | File | What it does |
@@ -29,7 +35,9 @@ flowchart TD
 | `src/liar/classify.py` | Tries 16 combinations, sets the "too close to call" rule, evaluates and predicts |
 | `src/liar/audit.py` | Strongest terms per label, common mix-ups, and why one claim got its label |
 | `src/liar/sample.py` | Invented claims for the tests and the demo |
+| `src/liar/export.py` | Writes the term weights and results for the web page |
 | `app/streamlit_app.py` | Try a claim, or read the results |
+| `docs/` | The web page: the same classifier in JavaScript |
 
 Speaker, party and credibility history are never given to the model.
 
@@ -45,6 +53,16 @@ $env:PYTHONPATH = "src"
 ```
 
 Tests run offline on invented examples and need no account.
+
+## Web page
+
+`docs/` is a static page. It runs the classifier in the browser, so the claim you type never leaves it. It holds single terms and their weights, not statements.
+
+```
+python -m http.server -d docs
+```
+
+Then open http://localhost:8000. To refresh the page's data, run `python -m liar.export` with `PYTHONPATH=src` after the steps above. `tests/test_site.py` checks the page against the Python code and needs Node.
 
 ## Data
 
